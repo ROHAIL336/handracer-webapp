@@ -39,6 +39,16 @@ async def serve_icon() -> FileResponse:
     return FileResponse(WEBAPP_DIR / "icon.svg", media_type="image/svg+xml")
 
 
+@app.get("/icon-192.png")
+async def serve_icon_192() -> FileResponse:
+    return FileResponse(WEBAPP_DIR / "icon-192.png", media_type="image/png")
+
+
+@app.get("/icon-512.png")
+async def serve_icon_512() -> FileResponse:
+    return FileResponse(WEBAPP_DIR / "icon-512.png", media_type="image/png")
+
+
 if __name__ == "__main__":
     print("Starting Hand-Controlled Car Racing Web App at http://127.0.0.1:8000")
     uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")

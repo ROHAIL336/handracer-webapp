@@ -1,10 +1,15 @@
 {
-  "version": 2,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": ".",
   "rewrites": [
     { "source": "/", "destination": "/webapp/index.html" },
     { "source": "/manifest.json", "destination": "/webapp/manifest.json" },
     { "source": "/sw.js", "destination": "/webapp/sw.js" },
     { "source": "/icon.svg", "destination": "/webapp/icon.svg" },
+    { "source": "/icon-192.png", "destination": "/webapp/icon-192.png" },
+    { "source": "/icon-512.png", "destination": "/webapp/icon-512.png" },
     { "source": "/static/(.*)", "destination": "/webapp/$1" }
   ]
 }

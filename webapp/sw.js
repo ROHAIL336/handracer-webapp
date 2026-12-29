@@ -1,4 +1,4 @@
-const CACHE_NAME = "hand-racer-v1";
+const CACHE_NAME = "hand-racer-v2";
 const APP_SHELL = [
   "/",
   "/static/styles.css",
@@ -7,7 +7,9 @@ const APP_SHELL = [
   "/static/js/handController.js",
   "/static/js/soundEngine.js",
   "/manifest.json",
-  "/icon.svg"
+  "/icon.svg",
+  "/icon-192.png",
+  "/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

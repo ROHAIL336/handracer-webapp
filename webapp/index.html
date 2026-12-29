@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>HandRacer — Hand-Controlled Car Racing Web App</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Column: Interactive HTML5 Canvas Game -->
+    <section class="panel game-panel">
+      <header class="panel-header">
+        <div>
+          <h1>HandRacer Web App</h1>
+          <p class="subtitle">2-Hand Steer &nbsp;|&nbsp; Thumb Press = RACE &nbsp;|&nbsp; Thumb Up = BRAKE</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Game Mode">
+          <button id="modeHighwayBtn" class="mode-btn active" type="button">Highway</button>
+          <button id="modeRaceBtn" class="mode-btn" type="button">Car Race</button>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="620" height="540"></canvas>
+      </div>
+    </section>
+
+    <!-- Right Column: Controls, Webcam Hand Wheel & Live Telemetry -->
+    <aside class="panel sidebar-panel">
+      <div class="controls-card">
+        <div class="btn-row">
+          <button id="startCamBtn" class="btn btn-start" type="button">Start Camera</button>
+          <button id="stopCamBtn" class="btn btn-stop" type="button" disabled>Stop Camera</button>
+          <button id="restartBtn" class="btn btn-restart" type="button">Restart</button>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle-item">
+            <input id="mirrorToggle" type="checkbox" checked />
+            <span>Mirror</span>
+          </label>
+          <label class="toggle-item">
+            <input id="handSteerToggle" type="checkbox" checked />
+            <span>2-Hand Steer</span>
+          </label>
+          <label class="toggle-item">
+            <input id="soundToggle" type="checkbox" checked />
+            <span>Sound</span>
+          </label>
+          <button id="installAppBtn" class="btn-install hidden" type="button">Install App</button>
+        </div>
+      </div>
+
+      <div id="statusText" class="status-bar status-loading">
+        Status: Loading MediaPipe Hand AI...
+      </div>
+
+      <div class="camera-card">
+        <video id="webcamVideo" autoplay playsinline muted class="hidden"></video>
+        <canvas id="camOverlayCanvas" width="480" height="300"></canvas>
+        <div id="camPlaceholder" class="cam-placeholder">
+          Camera Stopped<br />
+          <span>Click <strong>Start Camera</strong> and hold the steering wheel with both hands.</span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div id="commandBadge" class="command-badge">IDLE</div>
+        <div id="telemetryText" class="telemetry-text">Hands: 0/2 | Steer: — | FPS: 0</div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">Live Speed Telemetry (km/h)</div>
+        <canvas id="speedChartCanvas" width="420" height="125"></canvas>
+      </div>
+
+      <div class="privacy-note">
+        100% local in-browser processing — webcam frames never leave your device.
+        Keyboard fallback: <code>↑</code> Gas, <code>↓</code> Brake, <code>←/→</code> Steer, <code>R</code> Restart.
+      </div>
+    </aside>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/", "destination": "/webapp/index.html" },
+    { "source": "/manifest.json", "destination": "/webapp/manifest.json" },
+    { "source": "/sw.js", "destination": "/webapp/sw.js" },
+    { "source": "/icon.svg", "destination": "/webapp/icon.svg" },
+    { "source": "/static/(.*)", "destination": "/webapp/$1" }
+  ]
+}

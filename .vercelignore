@@ -4,4 +4,7 @@ utils/
 __pycache__/
 models/emotion_model/
 models/body_models/pose_landmarker_lite.task
+android/
+.github/
+dist/
 README.md

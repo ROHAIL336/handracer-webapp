@@ -6,3 +6,7 @@ __pycache__/
 venv/
 .venv/
 *.log
+android/.gradle/
+android/build/
+android/app/build/
+dist/

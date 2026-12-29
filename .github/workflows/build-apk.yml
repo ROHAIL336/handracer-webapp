@@ -1,0 +1,60 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Generate temporary release signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/handracer.keystore \
+            -alias handracer \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass handracer123 \
+            -keypass handracer123 \
+            -dname "CN=HandRacer, OU=Mobile, O=HandRacer, L=City, S=State, C=US"
+
+      - name: Build signed release APK
+        env:
+          ANDROID_KEYSTORE_PATH: /tmp/handracer.keystore
+          ANDROID_KEYSTORE_PASS: handracer123
+          ANDROID_KEY_ALIAS: handracer
+          ANDROID_KEY_PASS: handracer123
+        run: |
+          gradle -p android assembleRelease
+          cp android/app/build/outputs/apk/release/app-release.apk HandRacer.apk
+
+      - name: Upload HandRacer APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HandRacer-APK
+          path: HandRacer.apk
+          if-no-files-found: error
